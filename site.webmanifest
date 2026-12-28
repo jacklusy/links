@@ -1,0 +1,28 @@
+{
+  "name": "Jack Alloussi — Software Developer",
+  "short_name": "Jack Alloussi",
+  "description": "Software developer in Amman building websites, booking and ordering systems, dashboards and mobile apps for businesses. Arabic and English, remote.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
