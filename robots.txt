@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siqva.com/sitemap.xml
+Sitemap: https://links.siqva.com/sitemap.xml

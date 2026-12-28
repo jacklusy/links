@@ -2,7 +2,7 @@
 
 A single page with my contact details, social profiles, services and projects, in English and Arabic.
 
-Live: https://siqva.com/ (also https://jacklusy.github.io/links/)
+Live: https://links.siqva.com/ (also https://jacklusy.github.io/links/)
 
 ## Files
 
