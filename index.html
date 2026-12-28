@@ -97,6 +97,13 @@ h2{font-size:1.15rem;text-align:center;margin:30px 0 14px}
 .services li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 14px;text-align:center;font-weight:600;font-size:.93rem}
 .services svg{width:30px;height:30px;margin:0 auto 10px;display:block}
 .note{text-align:center;font-size:.82rem;color:#c9d6ee;margin:-4px 0 18px}
+dialog{margin:auto;width:min(92vw,420px);border:0;border-radius:24px;padding:22px 16px 10px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,8,14,.72);backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 4px}
+dialog p{text-align:center;color:#56616f;font-size:.92rem;margin-bottom:16px;word-break:break-all}
+dialog .link{width:100%;border:0;font:inherit;text-align:start;cursor:pointer}
+dialog .close{display:block;margin:0 auto;background:none;border:0;padding:10px 20px;font:600 .95rem Plex,sans-serif;color:var(--blue);cursor:pointer}
+dialog :focus-visible{outline:3px solid var(--blue)}
 footer{text-align:center;font-size:.85rem;color:#c9d6ee;margin-top:28px}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none!important}
@@ -144,7 +151,7 @@ html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none!important}
 </header>
 
 <main>
- <a class="link cta" href="mailto:jackalloussi23@gmail.com?subject=Project%20enquiry">
+ <a class="link cta" id="start" aria-haspopup="dialog" href="mailto:jackalloussi23@gmail.com?subject=Project%20enquiry">
   <i><svg aria-hidden="true"><use href="#mail"/></svg></i>
   <span><span lang="en">Start your project<small>Tell me what you need, I reply by email</small></span><span lang="ar">ابدأ مشروعك<small>احكيلي شو بدك، وبرد عليك بالإيميل</small></span></span>
   <svg class="arrow" aria-hidden="true"><use href="#go"/></svg>
@@ -180,6 +187,14 @@ html[lang=en] [lang=ar],html[lang=ar] [lang=en]{display:none!important}
  <footer>jackalloussi23@gmail.com</footer>
 </main>
 </div>
+<dialog id="contact" aria-labelledby="h-contact">
+ <h2 id="h-contact"><span lang="en">Send me a message</span><span lang="ar">ابعتلي رسالة</span></h2>
+ <p>jackalloussi23@gmail.com</p>
+ <a class="link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jackalloussi23@gmail.com&amp;su=Project%20enquiry" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#mail"/></svg></i><span><span lang="en">Write in Gmail<small>Opens in your browser</small></span><span lang="ar">اكتب من Gmail<small>بيفتح بالمتصفح</small></span></span></a>
+ <a class="link" href="mailto:jackalloussi23@gmail.com?subject=Project%20enquiry"><i><svg aria-hidden="true"><use href="#phone"/></svg></i><span><span lang="en">Use my email app<small>Outlook, Mail and others</small></span><span lang="ar">من تطبيق الإيميل<small>Outlook أو Mail أو غيره</small></span></span></a>
+ <button class="link" id="copy" type="button"><i><svg aria-hidden="true"><use href="#share"/></svg></i><span><span lang="en">Copy my address<small id="copied-en" aria-live="polite">Paste it anywhere</small></span><span lang="ar">انسخ الإيميل<small id="copied-ar" aria-live="polite">والصقه وين ما بدك</small></span></span></button>
+ <form method="dialog"><button class="close"><span lang="en">Close</span><span lang="ar">إغلاق</span></button></form>
+</dialog>
 <script>
 var h=document.documentElement;
 function setLang(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';}
@@ -188,6 +203,17 @@ if(location.hash==='#ar')setLang('ar');
 document.getElementById('shareBtn').onclick=function(){
  if(navigator.share)navigator.share({title:document.title,url:location.href}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(location.href);
+};
+var box=document.getElementById('contact');
+if(box.showModal){
+ document.getElementById('start').addEventListener('click',function(e){e.preventDefault();box.showModal();});
+ box.addEventListener('click',function(e){if(e.target===box)box.close();});
+}
+document.getElementById('copy').onclick=function(){
+ function say(en,ar){document.getElementById('copied-en').textContent=en;document.getElementById('copied-ar').textContent=ar;}
+ var fail=function(){say('Select the address above to copy it','حدّد الإيميل فوق وانسخه');};
+ if(!navigator.clipboard)return fail();
+ navigator.clipboard.writeText('jackalloussi23@gmail.com').then(function(){say('Copied','انتسخ');},fail);
 };
 </script>
 </body>
