@@ -10,7 +10,7 @@ Live: https://links.siqva.com/ (also https://jacklusy.github.io/links/)
 - `img/` – photo and project screenshots
 - `favicon.*`, `icons/`, `site.webmanifest` – browser and phone icons
 - `robots.txt`, `sitemap.xml` – for search engines
-- `fonts/` – IBM Plex Sans and Reem Kufi (SIL Open Font License)
+- `fonts/` – IBM Plex Sans and El Messiri (SIL Open Font License)
 
 No build step. Open `index.html` in a browser to preview it.
 
